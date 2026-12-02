@@ -19,21 +19,25 @@ public enum WeightUnit implements IMeasurable {
         this.conversionFactor = conversionFactor;
     }
 
+    // Returns the conversion factor relative to KILOGRAM.
     @Override
     public double getConversionFactor() {
         return conversionFactor;
     }
 
+    // Converts a weight value from this unit to KILOGRAM.
     @Override
     public double convertToBaseUnit(double value) {
         return value * conversionFactor;
     }
 
+    // Converts a base value in KILOGRAM into this unit.
     @Override
     public double convertFromBaseUnit(double baseValue) {
         return baseValue / conversionFactor;
     }
 
+    // Returns the enum constant name for this weight unit.
     @Override
     public String getUnitName() {
         return name();

@@ -14,6 +14,7 @@ import java.util.List;
 
 public class MySQLPersistenceVerification {
 
+    // Connects to MySQL using environment config and verifies save, findById, and findAll.
     public static void main(String[] args) {
 
         String url = System.getenv().getOrDefault(

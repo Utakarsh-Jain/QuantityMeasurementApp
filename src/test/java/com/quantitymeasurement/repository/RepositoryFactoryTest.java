@@ -14,6 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class RepositoryFactoryTest {
 
+    // Verifies CACHE type selects the singleton QuantityMeasurementCacheRepository.
     @Test
     void testCacheRepositorySelection() {
 
@@ -29,6 +30,7 @@ class RepositoryFactoryTest {
                 repository);
     }
 
+    // Verifies repository type matching trims whitespace and ignores case.
     @Test
     void testCacheSelectionIsCaseInsensitive() {
 
@@ -40,6 +42,7 @@ class RepositoryFactoryTest {
                 repository);
     }
 
+    // Verifies DATABASE type constructs QuantityMeasurementDatabaseRepository.
     @Test
     void testDatabaseRepositorySelection() {
 
@@ -62,6 +65,7 @@ class RepositoryFactoryTest {
                 repository);
     }
 
+    // Verifies null repository type throws IllegalArgumentException.
     @Test
     void testNullRepositoryType() {
 
@@ -70,6 +74,7 @@ class RepositoryFactoryTest {
                 () -> RepositoryFactory.createRepository(null, null));
     }
 
+    // Verifies blank repository type throws IllegalArgumentException.
     @Test
     void testEmptyRepositoryType() {
 
@@ -78,6 +83,7 @@ class RepositoryFactoryTest {
                 () -> RepositoryFactory.createRepository(" ", null));
     }
 
+    // Verifies unknown repository type throws IllegalArgumentException.
     @Test
     void testUnsupportedRepositoryType() {
 
@@ -86,6 +92,7 @@ class RepositoryFactoryTest {
                 () -> RepositoryFactory.createRepository("INVALID", null));
     }
 
+    // Verifies DATABASE selection rejects a null DataSource.
     @Test
     void testDatabaseSelectionWithNullDataSource() {
 

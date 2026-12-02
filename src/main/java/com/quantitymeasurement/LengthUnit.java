@@ -20,21 +20,25 @@ public enum LengthUnit implements IMeasurable {
         this.conversionFactor = conversionFactor;
     }
 
+    // Returns the conversion factor relative to FEET.
     @Override
     public double getConversionFactor() {
         return conversionFactor;
     }
 
+    // Converts a length value from this unit to FEET.
     @Override
     public double convertToBaseUnit(double value) {
         return value * conversionFactor;
     }
 
+    // Converts a base value in FEET into this unit.
     @Override
     public double convertFromBaseUnit(double baseValue) {
         return baseValue / conversionFactor;
     }
 
+    // Returns the enum constant name for this length unit.
     @Override
     public String getUnitName() {
         return name();

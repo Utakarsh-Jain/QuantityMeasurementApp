@@ -26,6 +26,7 @@ public class QuantityMeasurementController {
 
     private final IQuantityMeasurementService service;
 
+    // Injects the measurement service dependency.
     public QuantityMeasurementController(IQuantityMeasurementService service) {
         this.service = Objects.requireNonNull(
                 service, "Service cannot be null");
@@ -101,6 +102,7 @@ public class QuantityMeasurementController {
 
     // Existing application methods retained for backward compatibility.
 
+    // Validates and delegates a unit conversion request.
     public QuantityMeasurementEntity convert(
             QuantityDTO source, String targetUnit) {
 
@@ -110,6 +112,7 @@ public class QuantityMeasurementController {
         return service.convert(source, targetUnit);
     }
 
+    // Validates and delegates a comparison request between two measurements.
     public QuantityMeasurementEntity compare(
             QuantityDTO first, QuantityDTO second) {
 
@@ -119,6 +122,7 @@ public class QuantityMeasurementController {
         return service.compare(first, second);
     }
 
+    // Validates and delegates an arithmetic calculation request.
     public QuantityMeasurementEntity calculate(
             QuantityDTO first, QuantityDTO second, String operation) {
 
@@ -133,10 +137,12 @@ public class QuantityMeasurementController {
         return service.calculate(first, second, operation);
     }
 
+    // Returns all persisted measurement records.
     public List<QuantityMeasurementEntity> getAllMeasurements() {
         return service.getAllMeasurements();
     }
 
+    // Validates ID and returns the matching measurement record.
     public QuantityMeasurementEntity getMeasurementById(String id) {
         if (id == null || id.isBlank()) {
             throw new QuantityMeasurementException(
@@ -146,6 +152,7 @@ public class QuantityMeasurementController {
         return service.getMeasurementById(id);
     }
 
+    // Validates DTO presence, non-blank unit, and finite numeric value.
     private void validateRequest(QuantityDTO dto) {
         if (dto == null) {
             throw new QuantityMeasurementException(
@@ -163,6 +170,7 @@ public class QuantityMeasurementController {
         }
     }
 
+    // Validates that target unit is non-null and non-blank.
     private void validateTargetUnit(String targetUnit) {
         if (targetUnit == null || targetUnit.isBlank()) {
             throw new QuantityMeasurementException(

@@ -28,6 +28,7 @@ class QuantityMeasurementIntegrationTest {
     @Autowired
     private QuantityMeasurementController controller;
 
+    // Hook before each test for isolating persisted test records.
     @BeforeEach
     void clearDatabase() {
         controller.getAllMeasurements().forEach(
@@ -37,6 +38,7 @@ class QuantityMeasurementIntegrationTest {
         );
     }
 
+    // Verifies conversion persists through the controller and can be queried back by ID and list.
     @Test
     void testConversionIsPersistedAndRetrieved() {
 

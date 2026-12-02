@@ -1,3 +1,9 @@
+/*
+ * Class Name  : QuantityMeasurementJpaRepositoryTest
+ * Description : Tests Spring Data JPA CRUD operations on QuantityMeasurementEntity.
+ * Author      : Utakarsh Jain
+ * Date        : 19/11/2026
+ */
 package com.quantitymeasurement.repository;
 
 import com.quantitymeasurement.entity.QuantityMeasurementEntity;
@@ -16,11 +22,13 @@ class QuantityMeasurementJpaRepositoryTest {
     @Autowired
     private QuantityMeasurementJpaRepository repository;
 
+    // Clears existing records before each test.
     @BeforeEach
     void setUp() {
         repository.deleteAll();
     }
 
+    // Verifies saving and retrieving an entity by ID.
     @Test
     void shouldSaveAndFindMeasurement() {
         QuantityMeasurementEntity entity =
@@ -32,6 +40,7 @@ class QuantityMeasurementJpaRepositoryTest {
         assertTrue(repository.findById(saved.getId()).isPresent());
     }
 
+    // Verifies retrieving all persisted measurement entities.
     @Test
     void shouldFindAllMeasurements() {
         repository.save(new QuantityMeasurementEntity(10.0, "FEET"));
@@ -40,6 +49,7 @@ class QuantityMeasurementJpaRepositoryTest {
         assertEquals(2, repository.findAll().size());
     }
 
+    // Verifies deleting all persisted measurement entities.
     @Test
     void shouldDeleteAllMeasurements() {
         repository.save(new QuantityMeasurementEntity(10.0, "FEET"));

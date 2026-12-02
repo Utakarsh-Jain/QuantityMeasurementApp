@@ -41,32 +41,38 @@ public enum TemperatureUnit implements IMeasurable {
         this.fromKelvin = fromKelvin;
     }
 
+    // Returns the scaling factor for this temperature unit.
     @Override
     public double getConversionFactor() {
         return conversionFactor;
     }
 
+    // Converts a temperature value from this unit to Kelvin (base unit).
     @Override
     public double convertToBaseUnit(double value) {
         double celsius = toCelsius.apply(value);
         return celsius + 273.15;
     }
 
+    // Converts a base temperature in Kelvin into this unit.
     @Override
     public double convertFromBaseUnit(double baseValue) {
         return fromKelvin.apply(baseValue);
     }
 
+    // Returns the enum constant name for this temperature unit.
     @Override
     public String getUnitName() {
         return name();
     }
 
+    // Disallows arithmetic operations on absolute temperature scales.
     @Override
     public boolean supportsArithmetic() {
         return false;
     }
 
+    // Throws UnsupportedOperationException when arithmetic is attempted on temperature.
     @Override
     public void validateOperationSupport(String operation) {
         throw new UnsupportedOperationException(

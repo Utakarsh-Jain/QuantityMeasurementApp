@@ -1,4 +1,10 @@
 
+/*
+ * Class Name  : QuantityMeasurementControllerTest
+ * Description : Integration tests for QuantityMeasurementController REST endpoints.
+ * Author      : Utakarsh Jain
+ * Date        : 19/11/2026
+ */
 package com.quantitymeasurement.controller;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +25,7 @@ class QuantityMeasurementControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
+    // Verifies valid conversion payload returns HTTP 200 OK.
        @Test
     void shouldConvertQuantitySuccessfully() throws Exception {
         String request = """

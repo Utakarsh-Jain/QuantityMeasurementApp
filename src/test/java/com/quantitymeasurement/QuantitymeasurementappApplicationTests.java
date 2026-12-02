@@ -33,6 +33,7 @@ class QuantitymeasurementappApplicationTests {
 	@Autowired
 	private QuantityMeasurementController controller;
 
+	// Verifies Spring context loads with repository, service, and controller beans wired.
 	@Test
 	void contextLoads() {
 		assertNotNull(repository);
@@ -40,6 +41,7 @@ class QuantitymeasurementappApplicationTests {
 		assertNotNull(controller);
 	}
 
+	// Verifies JPA repository adapter is selected when no override type is configured.
 	@Test
 	void testJpaRepositoryIsInjectedByDefault() {
 		assertInstanceOf(

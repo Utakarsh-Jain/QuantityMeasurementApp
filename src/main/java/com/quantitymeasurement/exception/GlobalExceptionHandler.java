@@ -21,6 +21,7 @@ import java.util.NoSuchElementException;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    // Handles domain measurement validation/operation errors with HTTP 400.
     @ExceptionHandler(QuantityMeasurementException.class)
     public ResponseEntity<Map<String, Object>> handleMeasurementException(
             QuantityMeasurementException exception) {
@@ -35,6 +36,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(response);
     }
 
+    // Handles missing entity lookups with HTTP 404.
     @ExceptionHandler(NoSuchElementException.class)
     public ResponseEntity<Map<String, Object>> handleNotFoundException(
             NoSuchElementException exception) {
@@ -49,6 +51,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
     }
 
+    // Handles Jakarta Bean Validation field errors with HTTP 400 and field error details.
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidationException(
             MethodArgumentNotValidException exception) {
@@ -73,6 +76,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(response);
     }
 
+    // Catches unexpected exceptions and returns a generic HTTP 500 error payload.
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> handleGenericException(
             Exception exception) {

@@ -15,26 +15,31 @@ public class QuantityMeasurementJpaRepositoryAdapter
 
     private final QuantityMeasurementJpaRepository jpaRepository;
 
+    // Injects the underlying Spring Data JPA repository.
     public QuantityMeasurementJpaRepositoryAdapter(
             QuantityMeasurementJpaRepository jpaRepository) {
         this.jpaRepository = jpaRepository;
     }
 
+    // Persists a measurement entity via JPA.
     @Override
     public void save(QuantityMeasurementEntity entity) {
         jpaRepository.save(entity);
     }
 
+    // Retrieves all measurement entities from JPA storage.
     @Override
     public List<QuantityMeasurementEntity> findAll() {
         return jpaRepository.findAll();
     }
 
+    // Finds a measurement entity by ID, returning null if absent.
     @Override
     public QuantityMeasurementEntity findById(String id) {
         return jpaRepository.findById(id).orElse(null);
     }
 
+    // Deletes all measurement entities from JPA storage.
     @Override
     public void clear() {
         jpaRepository.deleteAll();

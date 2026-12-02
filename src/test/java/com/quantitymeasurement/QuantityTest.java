@@ -14,6 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class QuantityTest {
 
+    // Verifies LengthUnit implements IMeasurable conversion and naming methods.
     @Test
     void testIMeasurable_LengthUnitImplementation() {
         IMeasurable unit = LengthUnit.FEET;
@@ -24,6 +25,7 @@ class QuantityTest {
         assertEquals("FEET", unit.getUnitName());
     }
 
+    // Verifies WeightUnit implements IMeasurable conversion and naming methods.
     @Test
     void testIMeasurable_WeightUnitImplementation() {
         IMeasurable unit = WeightUnit.KILOGRAM;
@@ -34,6 +36,7 @@ class QuantityTest {
         assertEquals("KILOGRAM", unit.getUnitName());
     }
 
+    // Verifies equal lengths in feet and inches compare equal and share hashCode.
     @Test
     void testGenericQuantity_LengthEquality() {
         Quantity<LengthUnit> feet =
@@ -46,6 +49,7 @@ class QuantityTest {
         assertEquals(feet.hashCode(), inches.hashCode());
     }
 
+    // Verifies equal weights in kilograms and grams compare equal and share hashCode.
     @Test
     void testGenericQuantity_WeightEquality() {
         Quantity<WeightUnit> kg =
@@ -58,6 +62,7 @@ class QuantityTest {
         assertEquals(kg.hashCode(), grams.hashCode());
     }
 
+    // Verifies quantities from different categories are never equal.
     @Test
     void testCrossCategoryPrevention() {
         Quantity<LengthUnit> feet =
@@ -69,6 +74,7 @@ class QuantityTest {
         assertNotEquals(feet, kg);
     }
 
+    // Verifies converting feet to inches yields 12 inches.
     @Test
     void testLengthConversion() {
         Quantity<LengthUnit> feet =
@@ -81,6 +87,7 @@ class QuantityTest {
         assertEquals(LengthUnit.INCHES, result.getUnit());
     }
 
+    // Verifies converting kilograms to grams yields 1000 grams.
     @Test
     void testWeightConversion() {
         Quantity<WeightUnit> kg =
@@ -93,6 +100,7 @@ class QuantityTest {
         assertEquals(WeightUnit.GRAM, result.getUnit());
     }
 
+    // Verifies adding feet and inches into feet yields 2 feet.
     @Test
     void testLengthAddition() {
         Quantity<LengthUnit> feet =
@@ -108,6 +116,7 @@ class QuantityTest {
         assertEquals(LengthUnit.FEET, result.getUnit());
     }
 
+    // Verifies adding kilograms and grams into kilograms yields 2 kilograms.
     @Test
     void testWeightAddition() {
         Quantity<WeightUnit> kg =
@@ -123,6 +132,7 @@ class QuantityTest {
         assertEquals(WeightUnit.KILOGRAM, result.getUnit());
     }
 
+    // Verifies two-arg addition defaults to the receiver's unit.
     @Test
     void testAddition_DefaultTargetUnit() {
         Quantity<LengthUnit> feet =
@@ -137,18 +147,21 @@ class QuantityTest {
         assertEquals(LengthUnit.FEET, result.getUnit());
     }
 
+    // Verifies constructor rejects a null unit.
     @Test
     void testConstructor_NullUnit() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Quantity<>(1.0, null));
     }
 
+    // Verifies constructor rejects NaN values.
     @Test
     void testConstructor_NaNValue() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Quantity<>(Double.NaN, LengthUnit.FEET));
     }
 
+    // Verifies constructor rejects infinite values.
     @Test
     void testConstructor_InfiniteValue() {
         assertThrows(IllegalArgumentException.class,
@@ -156,6 +169,7 @@ class QuantityTest {
                         WeightUnit.KILOGRAM));
     }
 
+    // Verifies convertTo rejects a null target unit.
     @Test
     void testConversion_NullTargetUnit() {
         Quantity<LengthUnit> feet =
@@ -165,6 +179,7 @@ class QuantityTest {
                 () -> feet.convertTo(null));
     }
 
+    // Verifies add rejects a null operand.
     @Test
     void testAddition_NullQuantity() {
         Quantity<LengthUnit> feet =
@@ -174,6 +189,7 @@ class QuantityTest {
                 () -> feet.add(null));
     }
 
+    // Verifies convertTo returns a new Quantity without mutating the original.
     @Test
     void testImmutability() {
         Quantity<LengthUnit> feet =
@@ -187,6 +203,7 @@ class QuantityTest {
         assertNotSame(feet, inches);
     }
 
+    // Verifies QuantityMeasurementApp generic demonstration helper methods.
     @Test
     void testDemonstrationMethods() {
         Quantity<LengthUnit> feet =
@@ -206,6 +223,7 @@ class QuantityTest {
                         feet, inches, LengthUnit.FEET).getValue(), 0.000001);
     }
 
+    // Verifies Quantity.toString formatting.
     @Test
     void testToString() {
         Quantity<LengthUnit> feet =
@@ -215,6 +233,7 @@ class QuantityTest {
     }
 
 
+    // Verifies conversion factors for LITRE, MILLILITRE, and GALLON.
     @Test
     void testVolumeUnitConversionFactors() {
         assertEquals(1.0, VolumeUnit.LITRE.getConversionFactor());
@@ -222,6 +241,7 @@ class QuantityTest {
         assertEquals(3.78541, VolumeUnit.GALLON.getConversionFactor());
     }
 
+    // Verifies base unit conversions to and from LITRE for all volume units.
     @Test
     void testVolumeUnitBaseConversions() {
         assertEquals(5.0, VolumeUnit.LITRE.convertToBaseUnit(5.0), 0.000001);
@@ -233,6 +253,7 @@ class QuantityTest {
         assertEquals(1.0, VolumeUnit.GALLON.convertFromBaseUnit(3.78541), 0.000001);
     }
 
+    // Verifies symmetric equality between 1 litre and 1000 millilitres.
     @Test
     void testVolumeEquality() {
         Quantity<VolumeUnit> litre = new Quantity<>(1.0, VolumeUnit.LITRE);
@@ -242,6 +263,7 @@ class QuantityTest {
         assertEquals(millilitre, litre);
     }
 
+    // Verifies conversions among litre, millilitre, and gallon.
     @Test
     void testVolumeConversion() {
         Quantity<VolumeUnit> litre = new Quantity<>(1.0, VolumeUnit.LITRE);
@@ -267,6 +289,7 @@ class QuantityTest {
         );
     }
 
+    // Verifies addition across volume units.
     @Test
     void testVolumeAddition() {
         Quantity<VolumeUnit> litre = new Quantity<>(1.0, VolumeUnit.LITRE);
@@ -283,6 +306,7 @@ class QuantityTest {
                 0.000001);
     }
 
+    // Verifies volume quantities are not equal to length or weight quantities.
     @Test
     void testVolumeCategoryIsolation() {
         Quantity<VolumeUnit> litre = new Quantity<>(1.0, VolumeUnit.LITRE);
@@ -291,6 +315,7 @@ class QuantityTest {
         assertNotEquals(litre, new Quantity<>(1.0, WeightUnit.KILOGRAM));
     }
 
+    // Verifies zero, negative, and large values for volume conversion and addition.
     @Test
     void testVolumeEdgeCases() {
         Quantity<VolumeUnit> zero = new Quantity<>(0.0, VolumeUnit.LITRE);
@@ -308,6 +333,7 @@ class QuantityTest {
                         .getValue(), 0.000001);
     }
 
+    // Verifies round-trip conversion preserves volume precision.
     @Test
     void testVolumeRoundTripConversion() {
         Quantity<VolumeUnit> original =
@@ -321,6 +347,7 @@ class QuantityTest {
         assertEquals(1.5, convertedBack, 0.000001);
     }
 
+    // Verifies adding zero volume leaves the original value unchanged.
     @Test
     void testVolumeAdditionWithZero() {
         Quantity<VolumeUnit> result =
@@ -330,6 +357,7 @@ class QuantityTest {
         assertEquals(5.0, result.getValue(), 0.000001);
     }
 
+    // Verifies adding a negative volume subtracts appropriately.
     @Test
     void testVolumeAdditionWithNegativeValue() {
         Quantity<VolumeUnit> result =
@@ -339,6 +367,7 @@ class QuantityTest {
         assertEquals(3.0, result.getValue(), 0.000001);
     }
 
+    // Verifies volume conversion and addition leave the original Quantity unchanged.
     @Test
     void testVolumeImmutability() {
         Quantity<VolumeUnit> original =
@@ -355,6 +384,7 @@ class QuantityTest {
         assertEquals(2.0, added.getValue(), 0.000001);
     }
 
+    // Verifies equal volume quantities produce identical hash codes.
     @Test
     void testVolumeHashCodeConsistency() {
         Quantity<VolumeUnit> first =
@@ -367,6 +397,7 @@ class QuantityTest {
         assertEquals(first.hashCode(), second.hashCode());
     }
 
+    // Verifies generic demonstration helpers work with VolumeUnit.
     @Test
     void testVolumeGenericDemonstrationMethods() {
         Quantity<VolumeUnit> litre =
@@ -387,6 +418,7 @@ class QuantityTest {
                         litre, millilitre, VolumeUnit.LITRE).getValue(),
                 0.000001);
     }
+    // Verifies subtraction between quantities sharing the same unit.
     @Test
     void testSubtractionSameUnit() {
         Quantity<LengthUnit> result =
@@ -397,6 +429,7 @@ class QuantityTest {
         assertEquals(LengthUnit.FEET, result.getUnit());
     }
 
+    // Verifies subtraction across different units in the same category.
     @Test
     void testSubtractionDifferentUnits() {
         Quantity<LengthUnit> result =
@@ -406,6 +439,7 @@ class QuantityTest {
         assertEquals(0.5, result.getValue(), 0.000001);
     }
 
+    // Verifies subtraction converts the difference to an explicit target unit.
     @Test
     void testSubtractionWithExplicitTargetUnit() {
         Quantity<LengthUnit> result =
@@ -419,6 +453,7 @@ class QuantityTest {
         assertEquals(LengthUnit.INCHES, result.getUnit());
     }
 
+    // Verifies subtraction produces negative values when subtrahend exceeds minuend.
     @Test
     void testSubtractionNegativeResult() {
         Quantity<WeightUnit> result =
@@ -428,6 +463,7 @@ class QuantityTest {
         assertEquals(-3.0, result.getValue(), 0.000001);
     }
 
+    // Verifies subtracting equivalent quantities yields zero.
     @Test
     void testSubtractionZeroResult() {
         Quantity<VolumeUnit> result =
@@ -437,6 +473,7 @@ class QuantityTest {
         assertEquals(0.0, result.getValue(), 0.000001);
     }
 
+    // Verifies subtraction preserves small decimal precision.
     @Test
     void testSubtractionPreservesSmallPrecision() {
         Quantity<VolumeUnit> result =
@@ -446,6 +483,7 @@ class QuantityTest {
         assertEquals(0.0005, result.getValue(), 0.000000001);
     }
 
+    // Verifies subtract rejects a null operand.
     @Test
     void testSubtractionNullOther() {
         Quantity<LengthUnit> quantity =
@@ -457,6 +495,7 @@ class QuantityTest {
         );
     }
 
+    // Verifies subtract rejects a null target unit.
     @Test
     void testSubtractionNullTargetUnit() {
         Quantity<LengthUnit> quantity =
@@ -471,6 +510,7 @@ class QuantityTest {
         );
     }
 
+    // Verifies subtract rejects operands from different measurement categories.
     @Test
     @SuppressWarnings({"rawtypes", "unchecked"})
     void testSubtractionCrossCategory() {
@@ -483,6 +523,7 @@ class QuantityTest {
         );
     }
 
+    // Verifies subtraction does not mutate either operand.
     @Test
     void testSubtractionDoesNotModifyOriginalQuantities() {
         Quantity<LengthUnit> first =
@@ -495,6 +536,7 @@ class QuantityTest {
         assertEquals(10.0, first.getValue());
         assertEquals(4.0, second.getValue());
     }
+    // Verifies division between quantities sharing the same unit.
     @Test
     void testDivisionSameUnit() {
         double result =
@@ -504,6 +546,7 @@ class QuantityTest {
         assertEquals(5.0, result, 0.000001);
     }
 
+    // Verifies division across different units in the same category.
     @Test
     void testDivisionDifferentUnits() {
         double result =
@@ -513,6 +556,7 @@ class QuantityTest {
         assertEquals(2.0, result, 0.000001);
     }
 
+    // Verifies dividing equivalent quantities returns a ratio of 1.0.
     @Test
     void testDivisionRatioOne() {
         double result =
@@ -522,6 +566,7 @@ class QuantityTest {
         assertEquals(1.0, result, 0.000001);
     }
 
+    // Verifies dividing a smaller quantity by a larger one returns a fractional ratio.
     @Test
     void testDivisionRatioLessThanOne() {
         double result =
@@ -531,6 +576,7 @@ class QuantityTest {
         assertEquals(0.5, result, 0.000001);
     }
 
+    // Verifies division handles negative operand values correctly.
     @Test
     void testDivisionNegativeValues() {
         double result =
@@ -540,6 +586,7 @@ class QuantityTest {
         assertEquals(-5.0, result, 0.000001);
     }
 
+    // Verifies division by zero throws ArithmeticException.
     @Test
     void testDivisionByZero() {
         Quantity<LengthUnit> quantity =
@@ -551,6 +598,7 @@ class QuantityTest {
         );
     }
 
+    // Verifies divide rejects a null operand.
     @Test
     void testDivisionNullOther() {
         Quantity<WeightUnit> quantity =
@@ -562,6 +610,7 @@ class QuantityTest {
         );
     }
 
+    // Verifies divide rejects operands from different measurement categories.
     @Test
     @SuppressWarnings({"rawtypes", "unchecked"})
     void testDivisionCrossCategory() {
@@ -574,6 +623,7 @@ class QuantityTest {
         );
     }
 
+    // Verifies division does not mutate either operand.
     @Test
     void testDivisionDoesNotModifyOriginalQuantities() {
         Quantity<VolumeUnit> first =
@@ -587,6 +637,7 @@ class QuantityTest {
         assertEquals(2.0, second.getValue());
     }
 
+    // Verifies conversion factors for CELSIUS, FAHRENHEIT, and KELVIN.
     @Test
     void testTemperatureUnitConversionFactors() {
         assertEquals(1.0, TemperatureUnit.CELSIUS.getConversionFactor());
@@ -594,6 +645,7 @@ class QuantityTest {
         assertEquals(1.0, TemperatureUnit.KELVIN.getConversionFactor());
     }
 
+    // Verifies converting 100 Celsius to 212 Fahrenheit.
     @Test
     void testCelsiusToFahrenheit() {
         Quantity<TemperatureUnit> celsius =
@@ -605,6 +657,7 @@ class QuantityTest {
         assertEquals(212.0, result.getValue(), 0.000001);
     }
 
+    // Verifies converting 32 Fahrenheit to 0 Celsius.
     @Test
     void testFahrenheitToCelsius() {
         Quantity<TemperatureUnit> fahrenheit =
@@ -616,6 +669,7 @@ class QuantityTest {
         assertEquals(0.0, result.getValue(), 0.000001);
     }
 
+    // Verifies converting 0 Celsius to 273.15 Kelvin.
     @Test
     void testCelsiusToKelvin() {
         Quantity<TemperatureUnit> celsius =
@@ -627,6 +681,7 @@ class QuantityTest {
         assertEquals(273.15, result.getValue(), 0.000001);
     }
 
+    // Verifies converting 273.15 Kelvin to 0 Celsius.
     @Test
     void testKelvinToCelsius() {
         Quantity<TemperatureUnit> kelvin =
@@ -638,6 +693,7 @@ class QuantityTest {
         assertEquals(0.0, result.getValue(), 0.000001);
     }
 
+    // Verifies converting 32 Fahrenheit to 273.15 Kelvin.
     @Test
     void testFahrenheitToKelvin() {
         Quantity<TemperatureUnit> fahrenheit =
@@ -649,6 +705,7 @@ class QuantityTest {
         assertEquals(273.15, result.getValue(), 0.000001);
     }
 
+    // Verifies converting 273.15 Kelvin to 32 Fahrenheit.
     @Test
     void testKelvinToFahrenheit() {
         Quantity<TemperatureUnit> kelvin =
@@ -660,6 +717,7 @@ class QuantityTest {
         assertEquals(32.0, result.getValue(), 0.000001);
     }
 
+    // Verifies equality between 0 Celsius and 32 Fahrenheit.
     @Test
     void testTemperatureEqualityAcrossUnits() {
         Quantity<TemperatureUnit> celsius =
@@ -671,6 +729,7 @@ class QuantityTest {
         assertEquals(celsius, fahrenheit);
     }
 
+    // Verifies add, subtract, and divide throw UnsupportedOperationException for temperature.
     @Test
     void testTemperatureArithmeticNotSupported() {
         Quantity<TemperatureUnit> first =
@@ -689,6 +748,7 @@ class QuantityTest {
                 () -> first.divide(second));
     }
 
+    // Verifies temperature arithmetic exception message mentions Temperature.
     @Test
     void testTemperatureArithmeticExceptionMessage() {
         Quantity<TemperatureUnit> first =
@@ -704,6 +764,7 @@ class QuantityTest {
         assertTrue(exception.getMessage().contains("Temperature"));
     }
 
+    // Verifies supportsArithmetic returns false for temperature and true for other units.
     @Test
     void testTemperatureArithmeticCapability() {
         assertFalse(TemperatureUnit.CELSIUS.supportsArithmetic());
@@ -715,6 +776,7 @@ class QuantityTest {
         assertTrue(VolumeUnit.LITRE.supportsArithmetic());
     }
 
+    // Verifies temperature quantities are never equal to non-temperature quantities.
     @Test
     void testTemperatureCrossCategoryEquality() {
         Quantity<TemperatureUnit> temperature =
@@ -726,6 +788,7 @@ class QuantityTest {
         assertNotEquals(temperature, length);
     }
 
+    // Verifies round-trip Celsius-Fahrenheit-Celsius conversion preserves original value.
     @Test
     void testTemperatureConversionRoundTrip() {
         Quantity<TemperatureUnit> original =

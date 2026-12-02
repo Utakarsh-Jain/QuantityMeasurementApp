@@ -36,6 +36,7 @@ public class Quantity<U extends IMeasurable> {
         }
     }
 
+    // Constructs a validated finite quantity with a non-null unit.
     public Quantity(double value, U unit) {
         if (!Double.isFinite(value)) {
             throw new IllegalArgumentException("Measurement must be finite");
@@ -47,18 +48,22 @@ public class Quantity<U extends IMeasurable> {
         this.unit = unit;
     }
 
+    // Returns the numeric value in the current unit.
     public double getValue() {
         return value;
     }
 
+    // Returns the measurement unit.
     public U getUnit() {
         return unit;
     }
 
+    // Converts the quantity value into the category base unit.
     private double convertToBaseUnit() {
         return unit.convertToBaseUnit(value);
     }
 
+    // Validates operand nullability, category compatibility, and finite values.
     private void validateArithmeticOperands(
             Quantity<U> other, U targetUnit, boolean targetUnitRequired) {
 
@@ -80,6 +85,7 @@ public class Quantity<U extends IMeasurable> {
             throw new IllegalArgumentException("Measurement must be finite");
         }
     }
+    // Executes an arithmetic operation after converting both operands to the base unit.
     private double performBaseArithmetic(
             Quantity<U> other,
             ArithmeticOperation operation,
@@ -107,6 +113,7 @@ public class Quantity<U extends IMeasurable> {
         return result;
     }
 
+    // Converts a base-unit result back into the requested target unit.
     private Quantity<U> createResult(double baseValue, U targetUnit) {
         double result = targetUnit.convertFromBaseUnit(baseValue);
 
@@ -117,11 +124,13 @@ public class Quantity<U extends IMeasurable> {
         return new Quantity<>(result, targetUnit);
     }
 
+    // Adds another quantity and returns the result in this quantity's unit.
     public Quantity<U> add(Quantity<U> other) {
         return add(other, this.unit);
     }
 
 
+    // Adds another quantity and converts the sum to the specified target unit.
     public Quantity<U> add(Quantity<U> other, U targetUnit) {
         Objects.requireNonNull(other, "Other quantity cannot be null");
 
@@ -132,21 +141,25 @@ public class Quantity<U extends IMeasurable> {
     }
 
 
+    // Subtracts another quantity and returns the result in this quantity's unit.
     public Quantity<U> subtract(Quantity<U> other) {
         return subtract(other, this.unit);
     }
 
+    // Subtracts another quantity and converts the difference to the specified target unit.
     public Quantity<U> subtract(Quantity<U> other, U targetUnit) {
         double result = performBaseArithmetic(
                 other, ArithmeticOperation.SUBTRACT, targetUnit, true);
         return createResult(result, targetUnit);
     }
 
+    // Divides this quantity by another quantity in base units and returns the ratio.
     public double divide(Quantity<U> other) {
         return performBaseArithmetic(
                 other, ArithmeticOperation.DIVIDE, null, false);
     }
 
+    // Converts this quantity to an equivalent quantity in the target unit.
     public Quantity<U> convertTo(U targetUnit) {
         Objects.requireNonNull(targetUnit, "Target unit cannot be null");
 
@@ -156,6 +169,7 @@ public class Quantity<U extends IMeasurable> {
 
         return createResult(convertToBaseUnit(), targetUnit);
     }
+    // Compares two quantities by category and base-unit value.
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -176,6 +190,7 @@ public class Quantity<U extends IMeasurable> {
         return Objects.hash(unit.getClass(), convertToBaseUnit());
     }
 
+    // Returns a readable string representation of value and unit.
     @Override
     public String toString() {
         return "Quantity(" + value + ", " + unit.getUnitName() + ")";

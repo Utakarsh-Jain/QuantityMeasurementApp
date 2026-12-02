@@ -15,6 +15,7 @@ public class QuantityWeight {
     private final double value;
     private final WeightUnit unit;
 
+    // Constructs a finite weight measurement with a non-null WeightUnit.
     public QuantityWeight(double value, WeightUnit unit) {
         if (!Double.isFinite(value)) {
             throw new IllegalArgumentException("Measurement must be finite");
@@ -28,18 +29,22 @@ public class QuantityWeight {
         this.unit = unit;
     }
 
+    // Returns the numeric weight value.
     public double getValue() {
         return value;
     }
 
+    // Returns the weight unit.
     public WeightUnit getUnit() {
         return unit;
     }
 
+    // Converts this weight into kilograms (base unit).
     private double convertToKilograms() {
         return unit.convertToBaseUnit(value);
     }
 
+    // Converts this weight into the specified target unit.
     public QuantityWeight convertTo(WeightUnit targetUnit) {
         Objects.requireNonNull(targetUnit, "Target unit cannot be null");
 
@@ -53,6 +58,7 @@ public class QuantityWeight {
         return new QuantityWeight(convertedValue, targetUnit);
     }
 
+    // Compares two weight measurements using base kilogram equivalence.
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -71,15 +77,18 @@ public class QuantityWeight {
         ) == 0;
     }
 
+    // Computes hash code from the normalized kilogram value.
     @Override
     public int hashCode() {
         return Objects.hash(convertToKilograms());
     }
 
+    // Adds another weight and returns the sum in this weight's unit.
     public QuantityWeight add(QuantityWeight other) {
         return add(this, other, this.unit);
     }
 
+    // Adds another weight and returns the sum in the specified target unit.
     public QuantityWeight add(
             QuantityWeight other,
             WeightUnit targetUnit) {
@@ -87,6 +96,7 @@ public class QuantityWeight {
         return add(this, other, targetUnit);
     }
 
+    // Adds two weights and returns the sum in the first weight's unit.
     public static QuantityWeight add(
             QuantityWeight weight1,
             QuantityWeight weight2) {
@@ -98,6 +108,7 @@ public class QuantityWeight {
         return add(weight1, weight2, weight1.unit);
     }
 
+    // Adds two weights and returns the sum in the requested target unit.
     public static QuantityWeight add(
             QuantityWeight weight1,
             QuantityWeight weight2,
@@ -114,6 +125,7 @@ public class QuantityWeight {
         return addInTargetUnit(weight1, weight2, targetUnit);
     }
 
+    // Sums both weights in kilograms and converts the result to the target unit.
     private static QuantityWeight addInTargetUnit(
             QuantityWeight weight1,
             QuantityWeight weight2,
@@ -137,6 +149,7 @@ public class QuantityWeight {
         return new QuantityWeight(result, targetUnit);
     }
 
+    // Returns a string representation of value and unit.
     @Override
     public String toString() {
         return value + " " + unit;

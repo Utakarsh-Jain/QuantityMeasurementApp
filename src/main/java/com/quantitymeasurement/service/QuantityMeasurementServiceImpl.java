@@ -31,6 +31,7 @@ public class QuantityMeasurementServiceImpl
                 repository, "Repository cannot be null");
     }
 
+    // Converts a source quantity into the requested target unit and saves the operation.
     @Override
     public QuantityMeasurementEntity convert(
             QuantityDTO source, String targetUnit) {
@@ -63,6 +64,7 @@ public class QuantityMeasurementServiceImpl
         }
     }
 
+    // Compares two quantities for equivalence and records 1.0 (equal) or 0.0 (not equal).
     @Override
     public QuantityMeasurementEntity compare(
             QuantityDTO first, QuantityDTO second) {
@@ -100,6 +102,7 @@ public class QuantityMeasurementServiceImpl
     }
 
 
+    // Executes ADD, SUBTRACT, or DIVIDE on two quantities and saves the result.
     @Override
     public QuantityMeasurementEntity calculate(
             QuantityDTO first, QuantityDTO second, String operation) {
@@ -173,11 +176,13 @@ public class QuantityMeasurementServiceImpl
         }
     }
 
+    // Returns all saved measurement records from the repository.
     @Override
     public List<QuantityMeasurementEntity> getAllMeasurements() {
         return repository.findAll();
     }
 
+    // Retrieves a measurement record by ID after validating non-blank input.
     @Override
     public QuantityMeasurementEntity getMeasurementById(String id) {
         if (id == null || id.isBlank()) {

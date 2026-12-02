@@ -1,4 +1,10 @@
 
+/*
+ * Class Name  : QuantityMeasurementEntity
+ * Description : JPA entity representing a persisted quantity measurement operation.
+ * Author      : Utakarsh Jain
+ * Date        : 19/11/2026
+ */
 package com.quantitymeasurement.entity;
 
 import jakarta.persistence.Column;
@@ -43,13 +49,17 @@ public class QuantityMeasurementEntity implements Serializable {
     @Column(name = "error_message", length = 2000)
     private String errorMessage;
 
+    // Default no-arg constructor required by JPA.
     protected QuantityMeasurementEntity() {
     }
+
+    // Creates a conversion entity without a recorded result.
     public QuantityMeasurementEntity(double value, String unit) {
         this(UUID.randomUUID().toString(), value, unit,
                 null, null, "CONVERSION", null, null, null);
     }
 
+    // Creates a two-operand measurement entity with a computed result.
     public QuantityMeasurementEntity(
             double firstValue,
             String firstUnit,
@@ -63,6 +73,7 @@ public class QuantityMeasurementEntity implements Serializable {
                 secondValue, secondUnit, operation, result, resultUnit, null);
     }
 
+    // Creates an error measurement entity capturing the failure message.
     public QuantityMeasurementEntity(
             double firstValue,
             String firstUnit,
@@ -75,6 +86,7 @@ public class QuantityMeasurementEntity implements Serializable {
                 secondValue, secondUnit, operation, null, null, errorMessage);
     }
 
+    // Creates a single-operand measurement entity with a computed result.
     public QuantityMeasurementEntity(
             double value,
             String unit,
@@ -108,6 +120,7 @@ public class QuantityMeasurementEntity implements Serializable {
         this.errorMessage = errorMessage;
     }
 
+    // Reconstructs a persisted entity from JDBC ResultSet values while preserving its ID.
     public static QuantityMeasurementEntity fromDatabase(
             String id,
             double firstValue,
@@ -160,10 +173,12 @@ public class QuantityMeasurementEntity implements Serializable {
         return errorMessage;
     }
 
+    // Indicates whether the operation succeeded without an error message.
     public boolean isSuccessful() {
         return errorMessage == null;
     }
 
+    // Returns a string summary of the entity fields.
     @Override
     public String toString() {
         return "QuantityMeasurementEntity{" +

@@ -23,6 +23,7 @@ import javax.sql.DataSource;
 @Configuration
 public class RepositoryConfiguration {
 
+    // Selects and instantiates the configured repository implementation (JPA, DATABASE, or CACHE).
     @Bean
     public IQuantityMeasurementRepository quantityMeasurementRepository(
             DataSource dataSource,
@@ -42,6 +43,7 @@ public class RepositoryConfiguration {
         };
     }
 
+    // Creates the measurement service bean wired with the active repository.
     @Bean
     public IQuantityMeasurementService quantityMeasurementService(
             IQuantityMeasurementRepository repository) {

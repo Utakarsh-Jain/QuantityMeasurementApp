@@ -21,6 +21,7 @@ class QuantityMeasurementDatabaseRepositoryTest {
 
     private QuantityMeasurementDatabaseRepository repository;
 
+    // Initializes a fresh in-memory H2 JDBC repository before each test.
     @BeforeEach
     void setUp() {
         DataSource dataSource = createTestDataSource();
@@ -29,6 +30,7 @@ class QuantityMeasurementDatabaseRepositoryTest {
         repository.clear();
     }
 
+    // Creates an isolated H2 DataSource with a unique database name.
     private DataSource createTestDataSource() {
         DriverManagerDataSource dataSource =
                 new DriverManagerDataSource();
@@ -43,6 +45,7 @@ class QuantityMeasurementDatabaseRepositoryTest {
         return dataSource;
     }
 
+    // Verifies saving a record and retrieving it by ID.
     @Test
     void testSaveAndFindById() {
         QuantityMeasurementEntity entity =
@@ -62,6 +65,7 @@ class QuantityMeasurementDatabaseRepositoryTest {
         assertEquals("INCHES", retrieved.getResultUnit());
     }
 
+    // Verifies findAll returns every saved measurement record.
     @Test
     void testFindAllReturnsSavedRecords() {
         QuantityMeasurementEntity first =
@@ -81,6 +85,7 @@ class QuantityMeasurementDatabaseRepositoryTest {
         assertEquals(2, records.size());
     }
 
+    // Verifies error records with null operand/result fields persist properly.
     @Test
     void testSaveAndRetrieveErrorRecord() {
         QuantityMeasurementEntity entity =
@@ -101,11 +106,13 @@ class QuantityMeasurementDatabaseRepositoryTest {
                 retrieved.getErrorMessage());
     }
 
+    // Verifies looking up an unknown UUID returns null.
     @Test
     void testFindByIdReturnsNullForUnknownId() {
         assertNull(repository.findById(UUID.randomUUID().toString()));
     }
 
+    // Verifies clear deletes all records from the table.
     @Test
     void testClearDeletesAllRecords() {
         repository.save(
@@ -117,6 +124,7 @@ class QuantityMeasurementDatabaseRepositoryTest {
         assertTrue(repository.findAll().isEmpty());
     }
 
+    // Verifies parameterized queries safely handle SQL-like characters in IDs.
     @Test
     void testFindByIdUsesParameterizedQuery() {
         String unusualId = "test' OR '1'='1";

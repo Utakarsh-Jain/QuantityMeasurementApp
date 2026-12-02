@@ -23,6 +23,7 @@ class RepositoryCacheProfileTest {
     @Autowired
     private IQuantityMeasurementRepository repository;
 
+    // Verifies CACHE repository property injects QuantityMeasurementCacheRepository.
     @Test
     void testCacheRepositoryIsInjected() {
         assertNotNull(repository);
